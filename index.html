@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskForm - Beautiful Form & Task Management</title>
+    <meta name="description" content="A responsive web application featuring form validation and dynamic task management with modern design.">
+    <meta name="author" content="TaskForm">
+    <meta name="keywords" content="form validation, todo list, responsive design, task management">
+    
+    <meta property="og:title" content="TaskForm - Beautiful Form & Task Management">
+    <meta property="og:description" content="A responsive web application featuring form validation and dynamic task management with modern design.">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-brand">
+                <div class="nav-logo"></div>
+                <h1 class="nav-title">TaskForm</h1>
+            </div>
+            <div class="nav-info">
+                <span>Responsive • Modern • Beautiful</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header Section -->
+        <section class="header-section">
+            <h1 class="main-title">Form & Task Management</h1>
+            <p class="main-description">
+                A beautiful, responsive application featuring form validation and dynamic task management. 
+                Built with modern design principles and smooth interactions.
+            </p>
+        </section>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Contact Form Section -->
+            <div class="form-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Contact Us</h2>
+                        <p class="card-description">Send us a message and we'll get back to you soon.</p>
+                    </div>
+                    <div class="card-content">
+                        <form id="contactForm" class="form">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Name *</label>
+                                <input 
+                                    type="text" 
+                                    id="name" 
+                                    name="name" 
+                                    class="form-input" 
+                                    placeholder="Enter your full name"
+                                    maxlength="50"
+                                >
+                                <div class="error-message" id="nameError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email *</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    class="form-input" 
+                                    placeholder="Enter your email address"
+                                >
+                                <div class="error-message" id="emailError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea 
+                                    id="message" 
+                                    name="message" 
+                                    class="form-textarea" 
+                                    placeholder="Enter your message here..."
+                                    maxlength="500"
+                                ></textarea>
+                                <div class="error-message" id="messageError"></div>
+                            </div>
+
+                            <button type="submit" class="btn-primary" id="submitBtn">
+                                <span id="submitText">Send Message</span>
+                                <div id="submitSpinner" class="spinner hidden"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Todo List Section -->
+            <div class="todo-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Todo List</h2>
+                        <p class="card-description" id="todoDescription">Add your first task below</p>
+                    </div>
+                    <div class="card-content">
+                        <!-- Add Todo Form -->
+                        <div class="todo-form">
+                            <div class="todo-input-group">
+                                <input 
+                                    type="text" 
+                                    id="newTodo" 
+                                    class="form-input" 
+                                    placeholder="Add a new task..."
+                                    maxlength="100"
+                                >
+                                <button type="button" class="btn-icon" id="addTodoBtn">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="error-message" id="todoError"></div>
+                        </div>
+
+                        <!-- Todo List -->
+                        <div class="todo-list" id="todoList">
+                            <div class="empty-state" id="emptyState">
+                                <div class="empty-icon">
+                                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M20 6L9 17l-5-5"/>
+                                    </svg>
+                                </div>
+                                <p>No tasks yet. Add one above!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3 class="feature-title">Form Validation</h3>
+                    <p class="feature-description">
+                        Real-time validation with proper email format checking and required field validation.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Responsive Design</h3>
+                    <p class="feature-description">
+                        Flexbox navigation and CSS Grid layouts with media queries for all screen sizes.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Dynamic Tasks</h3>
+                    <p class="feature-description">
+                        Add, remove, and toggle tasks with smooth animations and instant feedback.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Built with HTML, CSS, and JavaScript • Modern web development practices</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <div class="toast-icon" id="toastIcon"></div>
+            <div class="toast-text">
+                <div class="toast-title" id="toastTitle"></div>
+                <div class="toast-description" id="toastDescription"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
